@@ -76,12 +76,11 @@ h1 { margin-top: 0; line-height: 1.2; }
 
 .cards {
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
   gap: 1.5rem;
 }
 
 .card {
-  flex: 1 1 240px;
   padding: 1.5rem;
   background: var(--color-surface);
   border-radius: 12px;
@@ -110,4 +109,60 @@ footer {
   border-radius: 6px;
   color: var(--color-surface);
   background: var(--color-accent);
+}
+
+/* Week 2: long text such as the email address wraps instead of overflowing */
+.contact-links a { overflow-wrap: anywhere; }
+
+/* Hamburger button and mobile menu */
+.menu-toggle {
+  font-size: 1.5rem;
+  line-height: 1;
+  padding: 0.25rem 0.6rem;
+  border: 0;
+  background: none;
+  color: var(--color-text);
+  cursor: pointer;
+}
+nav ul { display: none; }
+nav.open ul {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  width: 100%;
+}
+
+/* Filter buttons */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+.filter {
+  font: inherit;
+  padding: 0.3rem 1rem;
+  border: 1px solid var(--color-accent);
+  border-radius: 999px;
+  color: var(--color-accent);
+  background: var(--color-surface);
+  cursor: pointer;
+}
+.filter.active {
+  color: var(--color-surface);
+  background: var(--color-accent);
+}
+.tags { font-size: 0.85rem; opacity: 0.75; }
+
+/* Larger screens */
+@media (min-width: 700px) {
+  .menu-toggle { display: none; }
+  nav ul, nav.open ul {
+    display: flex;
+    flex-direction: row;
+    gap: 1.5rem;
+    width: auto;
+  }
+  .cards { flex-direction: row; flex-wrap: wrap; }
+  .card { flex: 1 1 240px; }
 }

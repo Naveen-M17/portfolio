@@ -1,13 +1,17 @@
-# My Portfolio (Week 1)
+# My Portfolio (Week 2)
 
-A single-page portfolio built with only HTML and CSS.
+A responsive one-page portfolio built with HTML, CSS and JavaScript.
 
 ## Features
 - Semantic HTML: header, nav, main, section, footer
-- Sticky navbar with smooth scrolling to each section
-- Flexbox layout that wraps on small screens
-- Colours and font defined once as CSS variables
-- Hover lift on project cards
+- Mobile-first layout with a media query for larger screens
+- Hamburger menu on phones that closes when a link is clicked
+- Project cards generated from a JavaScript array
+- Filter buttons (All, HTML/CSS, JavaScript) with the active one highlighted
+- Sticky navbar, smooth scrolling and hover lift on cards
+
+## Add a project
+Add an object with `title`, `description`, `tags` and `link` to the `projects` array in `script.js`.
 
 ## Run it
 Open `index.html` in a browser.

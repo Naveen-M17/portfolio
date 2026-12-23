@@ -4,14 +4,16 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Naveen M | Portfolio</title>
-  <link rel="icon" href="images/profile.svg">
+  <link rel="icon" href="profile.svg">
   <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
 </head>
 <body>
   <header>
     <nav aria-label="Main">
       <a class="brand" href="#">Naveen M</a>
-      <ul>
+      <button class="menu-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">&#9776;</button>
+      <ul id="nav-links">
         <li><a href="#about">About</a></li>
         <li><a href="#projects">Projects</a></li>
         <li><a href="#contact">Contact</a></li>
@@ -21,7 +23,7 @@
 
   <main>
     <section id="about" class="about">
-      <img src="images/profile.svg" alt="Animated cartoon of Naveen M typing on a laptop" width="180" height="180">
+      <img src="profile.svg" alt="Animated cartoon of Naveen M typing on a laptop" width="180" height="180">
       <div>
         <h1>Hi, I'm Naveen M</h1>
         <p>I'm a B.Tech Information Technology student at Panimalar Engineering College, Chennai, and a beginner in web development. I'm building this portfolio week by week, starting with HTML and CSS, and I'll add new projects as I learn.</p>
@@ -30,23 +32,13 @@
 
     <section id="projects">
       <h2>Projects</h2>
-      <div class="cards">
-        <article class="card">
-          <h3>Portfolio Page</h3>
-          <p>A responsive one-page portfolio built with HTML and CSS.</p>
-          <a href="https://github.com/Naveen-M17/portfolio">View project</a>
-        </article>
-        <article class="card">
-          <h3>To-Do List</h3>
-          <p>A simple app to add and tick off daily tasks.</p>
-          <a href="#">Coming soon</a>
-        </article>
-        <article class="card">
-          <h3>Calculator</h3>
-          <p>A basic calculator for everyday sums.</p>
-          <a href="#">Coming soon</a>
-        </article>
+      <div class="filters">
+        <button type="button" class="filter active" data-tag="All">All</button>
+        <button type="button" class="filter" data-tag="HTML/CSS">HTML/CSS</button>
+        <button type="button" class="filter" data-tag="JavaScript">JavaScript</button>
       </div>
+      <!-- script.js builds the project cards inside this div -->
+      <div class="cards"></div>
     </section>
 
     <section id="contact">
