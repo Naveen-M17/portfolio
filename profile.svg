@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+  <style>
+    .bob { animation: bob 3s ease-in-out infinite; }
+    .eye { animation: blink 4s infinite; transform-box: fill-box; transform-origin: center; }
+    .hand { animation: tap .5s ease-in-out infinite alternate; }
+    .r { animation-delay: .25s; }
+    @keyframes bob { 50% { transform: translateY(-6px); } }
+    @keyframes blink { 0%, 92%, 100% { transform: scaleY(1); } 96% { transform: scaleY(.1); } }
+    @keyframes tap { to { transform: translateY(-6px); } }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  </style>
+  <rect width="240" height="240" fill="#e0e7ff"/>
+  <g class="bob">
+    <path d="M55 240c0-60 29-90 65-90s65 30 65 90z" fill="#4f46e5"/>
+    <circle cx="120" cy="100" r="48" fill="#d9a07a"/>
+    <path d="M70 100c-6-70 106-74 100 0-12-4-18-18-22-30-18 18-48 24-78 30z" fill="#1e293b"/>
+    <circle class="eye" cx="102" cy="105" r="5" fill="#1e293b"/>
+    <circle class="eye" cx="138" cy="105" r="5" fill="#1e293b"/>
+    <path d="M104 124q16 14 32 0" fill="none" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <circle class="hand" cx="72" cy="194" r="12" fill="#d9a07a"/>
+  <circle class="hand r" cx="168" cy="194" r="12" fill="#d9a07a"/>
+  <rect x="62" y="200" width="116" height="40" rx="6" fill="#334155"/>
+  <circle cx="120" cy="220" r="7" fill="#e0e7ff"/>
+</svg>
