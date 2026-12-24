@@ -166,3 +166,34 @@ nav.open ul {
   .cards { flex-direction: row; flex-wrap: wrap; }
   .card { flex: 1 1 240px; }
 }
+
+/* Week 3: dark theme overrides the colour variables */
+body.dark {
+  --color-bg: #0f172a;
+  --color-surface: #1e293b;
+  --color-text: #e2e8f0;
+  --color-accent: #a5b4fc;
+  color-scheme: dark;
+}
+
+.theme-toggle {
+  font: inherit;
+  margin-left: auto;
+  padding: 0.25rem 0.9rem;
+  border: 1px solid var(--color-accent);
+  border-radius: 999px;
+  color: var(--color-accent);
+  background: none;
+  cursor: pointer;
+}
+
+/* GitHub repo cards */
+.language-label { display: block; margin-bottom: 1.5rem; }
+#language-filter { font: inherit; margin-left: 0.5rem; padding: 0.25rem; }
+#repo-list .card { overflow-wrap: anywhere; }
+
+@media (min-width: 700px) {
+  .theme-toggle { order: 1; margin-left: 0; }
+  nav ul, nav.open ul { margin-left: auto; margin-right: 1rem; }
+  #repo-list .card { flex: 0 1 280px; }
+}

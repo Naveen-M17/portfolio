@@ -1,4 +1,4 @@
-# My Portfolio (Week 2)
+# My Portfolio (Week 3)
 
 A responsive one-page portfolio built with HTML, CSS and JavaScript.
 
@@ -9,6 +9,9 @@ A responsive one-page portfolio built with HTML, CSS and JavaScript.
 - Project cards generated from a JavaScript array
 - Filter buttons (All, HTML/CSS, JavaScript) with the active one highlighted
 - Sticky navbar, smooth scrolling and hover lift on cards
+- Public repositories loaded live from the GitHub API, with loading and error messages
+- Language filter for the repositories
+- Dark mode that is remembered with localStorage
 
 ## Add a project
 Add an object with `title`, `description`, `tags` and `link` to the `projects` array in `script.js`.

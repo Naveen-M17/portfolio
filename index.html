@@ -12,10 +12,12 @@
   <header>
     <nav aria-label="Main">
       <a class="brand" href="#">Naveen M</a>
+      <button class="theme-toggle" type="button">Dark mode</button>
       <button class="menu-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">&#9776;</button>
       <ul id="nav-links">
         <li><a href="#about">About</a></li>
         <li><a href="#projects">Projects</a></li>
+        <li><a href="#repos">Repos</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
     </nav>
@@ -39,6 +41,19 @@
       </div>
       <!-- script.js builds the project cards inside this div -->
       <div class="cards"></div>
+    </section>
+
+    <section id="repos">
+      <h2>My GitHub Repos</h2>
+      <label class="language-label">Language:
+        <select id="language-filter">
+          <option value="All">All</option>
+        </select>
+      </label>
+      <!-- script.js replaces this message with the repo cards -->
+      <div class="cards" id="repo-list" aria-live="polite">
+        <p>Loading...</p>
+      </div>
     </section>
 
     <section id="contact">
