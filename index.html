@@ -3,12 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Naveen M | Portfolio</title>
+  <title>Naveen M | Web Development Portfolio</title>
+  <meta name="description" content="Portfolio of Naveen M, a B.Tech IT student in Chennai learning web development: projects, GitHub repositories and contact form.">
   <link rel="icon" href="profile.svg">
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
   <header>
     <nav aria-label="Main">
       <a class="brand" href="#">Naveen M</a>
@@ -23,7 +25,7 @@
     </nav>
   </header>
 
-  <main>
+  <main id="main" tabindex="-1">
     <section id="about" class="about">
       <img src="profile.svg" alt="Animated cartoon of Naveen M typing on a laptop" width="180" height="180">
       <div>
@@ -64,6 +66,25 @@
         <li><strong>GitHub:</strong> <a href="https://github.com/Naveen-M17">github.com/Naveen-M17</a></li>
         <li><strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/naveen-m-4b9086392/">linkedin.com/in/naveen-m-4b9086392</a></li>
       </ul>
+
+      <h3>Send a message</h3>
+      <!-- novalidate: script.js shows our own error messages -->
+      <form id="contact-form" novalidate>
+        <label for="name">Name</label>
+        <input type="text" id="name" name="name" autocomplete="name" required aria-describedby="name-error">
+        <p class="error" id="name-error" aria-live="polite"></p>
+
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" autocomplete="email" required aria-describedby="email-error">
+        <p class="error" id="email-error" aria-live="polite"></p>
+
+        <label for="message">Message (at least 20 characters)</label>
+        <textarea id="message" name="message" rows="5" required aria-describedby="message-error"></textarea>
+        <p class="error" id="message-error" aria-live="polite"></p>
+
+        <button type="submit">Send message</button>
+        <p id="form-status" aria-live="polite"></p>
+      </form>
     </section>
   </main>
 

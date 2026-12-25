@@ -197,3 +197,57 @@ body.dark {
   nav ul, nav.open ul { margin-left: auto; margin-right: 1rem; }
   #repo-list .card { flex: 0 1 280px; }
 }
+
+/* Week 4: visible keyboard focus */
+:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 3px;
+}
+#main:focus { outline: none; }
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 2;
+  padding: 0.5rem 1rem;
+  background: var(--color-surface);
+}
+.skip-link:focus { top: 0.5rem; }
+
+/* Contact form */
+body { --color-error: #b91c1c; }
+body.dark { --color-error: #fca5a5; }
+
+#contact h3 { margin-top: 2.5rem; }
+#contact-form { max-width: 480px; }
+#contact-form label { display: block; font-weight: 600; margin-bottom: 0.25rem; }
+#contact-form input, #contact-form textarea {
+  width: 100%;
+  font: inherit;
+  padding: 0.6rem;
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: 1px solid #64748b;
+  border-radius: 8px;
+}
+#contact-form [aria-invalid="true"] { border: 2px solid var(--color-error); }
+.error { min-height: 1.6em; margin: 0.25rem 0 0.75rem; color: var(--color-error); }
+#contact-form button {
+  font: inherit;
+  padding: 0.6rem 1.4rem;
+  border: 0;
+  border-radius: 8px;
+  color: var(--color-surface);
+  background: var(--color-accent);
+  cursor: pointer;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

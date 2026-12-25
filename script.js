@@ -34,7 +34,9 @@ function renderProjects(list) {
       <h3>${project.title}</h3>
       <p>${project.description}</p>
       <p class="tags">${project.tags.join(" · ")}</p>
-      <a href="${project.link}">${project.link === "#" ? "Coming soon" : "View project"}</a>
+      ${project.link === "#"
+        ? "<p>Coming soon</p>"
+        : `<a href="${project.link}">View project<span class="visually-hidden"> ${project.title} on GitHub</span></a>`}
     </article>
   `).join("");
 }
@@ -120,6 +122,7 @@ function renderRepos(list) {
 
     const link = makeElement("a", "View repo");
     link.href = repo.html_url;
+    link.setAttribute("aria-label", `View repo ${repo.name}`);
 
     card.append(
       makeElement("h3", repo.name),
@@ -163,3 +166,67 @@ languageFilter.addEventListener("change", () => {
 });
 
 loadRepos();
+
+// ----- Week 4: contact form -----
+// Stretch goal: paste your Formspree form URL between the quotes to receive real emails
+const FORM_URL = "";
+
+const form = document.querySelector("#contact-form");
+const formStatus = document.querySelector("#form-status");
+const fields = [form.querySelector("#name"), form.querySelector("#email"), form.querySelector("#message")];
+
+// Return an error message, or "" if the field is fine
+function getError(field) {
+  const value = field.value.trim();
+  if (field.id === "name" && value === "") {
+    return "Please enter your name.";
+  }
+  if (field.id === "email") {
+    if (value === "") return "Please enter your email.";
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) return "Enter a valid email, like name@example.com.";
+  }
+  if (field.id === "message") {
+    if (value === "") return "Please enter a message.";
+    if (value.length < 20) return `Message needs at least 20 characters (now ${value.length}).`;
+  }
+  return "";
+}
+
+function checkField(field) {
+  const error = getError(field);
+  document.querySelector(`#${field.id}-error`).textContent = error;
+  field.setAttribute("aria-invalid", String(error !== ""));
+  return error === "";
+}
+
+form.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  formStatus.textContent = "";
+
+  const invalid = fields.filter((field) => !checkField(field));
+  if (invalid.length > 0) {
+    invalid[0].focus(); // jump to the first problem
+    return;
+  }
+
+  if (FORM_URL === "") {
+    form.reset();
+    formStatus.textContent = "Success! Your message passed all checks. (Demo form: nothing was sent.)";
+    return;
+  }
+
+  try {
+    formStatus.textContent = "Sending...";
+    const response = await fetch(FORM_URL, {
+      method: "POST",
+      body: new FormData(form),
+      headers: { Accept: "application/json" }
+    });
+    if (!response.ok) throw new Error(`Status ${response.status}`);
+    form.reset();
+    formStatus.textContent = "Thank you! Your message was sent.";
+  } catch (error) {
+    console.warn(error);
+    formStatus.textContent = "Sorry, the message was not sent. Please email me instead.";
+  }
+});
